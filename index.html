@@ -63,7 +63,9 @@ button:focus-visible{outline:2px solid white;outline-offset:3px}
 <body>
 <div class="container">
 <header class="header">
-<div class="logo" id="profileButton"><img src="profile.jpg" alt="Gull Khan Profile"></div>
+<div class="logo" id="profileButton">
+<img src="https://raw.githubusercontent.com/gullnoor596-svg/FF-Arabic-Converter/refs/heads/main/Profile.jpg" alt="Gull Khan Profile">
+</div>
 <h1 class="fx-led">Free Fire Urdu Converter</h1>
 <div class="subtitle">Convert Urdu Text into Photoshop Arabic Style<br>Beautiful Urdu Typography ✨</div>
 <div class="developer-credit">Developed with ❤️ by Gull Khan</div>
@@ -108,7 +110,12 @@ Creating useful digital experiences with passion, creativity, and dedication. �
 </section>
 <footer class="footer">✨ Urdu Photoshop Converter<br>Beautiful Urdu Typography<br><br><strong>Developed with ❤️ by Gull Khan</strong><br>Web & Android App Developer<br>Creativity • Technology • Innovation<br><br>© 2026 Gull Khan. All Rights Reserved.</footer>
 </div>
-<div class="profile-zoom" id="profileZoom" aria-hidden="true"><button class="zoom-close" id="zoomClose" aria-label="Close profile">✕</button><img src="profile.jpg" alt="Gull Khan Fullscreen Profile"></div>
+
+<div class="profile-zoom" id="profileZoom" aria-hidden="true">
+<button class="zoom-close" id="zoomClose" aria-label="Close profile">✕</button>
+<img src="https://raw.githubusercontent.com/gullnoor596-svg/FF-Arabic-Converter/refs/heads/main/Profile.jpg" alt="Gull Khan Fullscreen Profile">
+</div>
+
 <script>
 /* URDU CONVERSION — original letter map retained */
 const forms = {
@@ -128,13 +135,6 @@ const forms = {
 const rightJoin = new Set(Object.keys(forms).filter(ch=>forms[ch][2]||forms[ch][3]));
 const leftJoin = new Set(Object.keys(forms).filter(ch=>forms[ch][1]||forms[ch][3]));
 
-/*
- * Corrected contextual shaping:
- * - Existing tatweel (ـ) is kept and treated as join-causing.
- * - Arabic vowel/combining marks are transparent to joining.
- * - Spaces and punctuation remain unchanged and break joining.
- * - Output stays reversed for the same legacy Photoshop workflow.
- */
 function convert(text){
   const chars = Array.from(text);
   const tatweel = '\u0640';
@@ -163,7 +163,6 @@ function convert(text){
     const prev = previousBase(i);
     const next = nextBase(i);
 
-    // A previous dual-joining letter or tatweel can connect to this letter.
     const joinsPrev = !!(
       prev && (
         prev === tatweel ||
@@ -171,7 +170,6 @@ function convert(text){
       )
     );
 
-    // This letter can connect forward to a dual-joining next letter or tatweel.
     const joinsNext = !!(
       next && (
         next === tatweel ||
@@ -191,7 +189,10 @@ function convert(text){
 
 const $=id=>document.getElementById(id);
 const input=$('input'),output=$('output'),reverseInput=$('reverseInput'),reverseOutput=$('reverseOutput'),reverseStatus=$('reverseStatus');
-$('convert').addEventListener('click',()=>{output.value=convert(input.value);});
+
+$('convert').addEventListener('click',()=>{
+  output.value=convert(input.value);
+});
 
 async function copyText(text,button,label){
   if(!text.trim())return;
@@ -208,21 +209,38 @@ async function copyText(text,button,label){
   button.textContent='✓ Copied!';
   setTimeout(()=>button.textContent=label,1500);
 }
+
 $('copy').addEventListener('click',()=>copyText(output.value,$('copy'),'📋 Copy'));
-$('clear').addEventListener('click',()=>{input.value='';output.value='';$('copy').textContent='📋 Copy';});
-function reverseToUrdu(text){return Array.from(text).reverse().join('').normalize('NFKC');}
+
+$('clear').addEventListener('click',()=>{
+  input.value='';output.value='';$('copy').textContent='📋 Copy';
+});
+
+function reverseToUrdu(text){
+  return Array.from(text).reverse().join('').normalize('NFKC');
+}
+
 function updateReversePreview(){
   reverseOutput.value=reverseToUrdu(reverseInput.value);
   reverseStatus.textContent=reverseInput.value.trim()?'✅ Preview Updated':'Paste Photoshop code to see the preview.';
 }
+
 $('reverseConvert').addEventListener('click',updateReversePreview);
 reverseInput.addEventListener('input',updateReversePreview);
+
 $('reverseCopy').addEventListener('click',()=>{
-  if(!reverseOutput.value.trim()){reverseStatus.textContent='Nothing to copy!';return;}
+  if(!reverseOutput.value.trim()){
+    reverseStatus.textContent='Nothing to copy!';
+    return;
+  }
   copyText(reverseOutput.value,$('reverseCopy'),'📋 Copy Urdu');
 });
+
 $('reverseClear').addEventListener('click',()=>{
-  reverseInput.value='';reverseOutput.value='';reverseStatus.textContent='Both fields cleared!';$('reverseCopy').textContent='📋 Copy Urdu';
+  reverseInput.value='';
+  reverseOutput.value='';
+  reverseStatus.textContent='Both fields cleared!';
+  $('reverseCopy').textContent='📋 Copy Urdu';
 });
 
 /* LANGUAGE CONTENT */
@@ -246,27 +264,51 @@ description:`میری ڈیجیٹل دنیا میں خوش آمدید! میرا �
 skills:['🌐 ویب سائٹ ڈویلپمنٹ','📱 اینڈرائیڈ ڈویلپمنٹ','🎨 ڈیزائن','💡 ڈیجیٹل پروجیکٹس']
 }
 };
+
 let currentLanguage='en';
+
 function toggleLanguage(){
   currentLanguage=currentLanguage==='en'?'ur':'en';
   const isUrdu=currentLanguage==='ur',data=descriptions[currentLanguage],description=$('developerDescription');
   description.classList.add('changing');
-  description.textContent=data.description;description.classList.toggle('urdu',isUrdu);
-  $('languageBtn').textContent=data.button;$('aboutTitle').textContent=data.title;$('developerRole').textContent=data.role;
-  $('skill1').textContent=data.skills[0];$('skill2').textContent=data.skills[1];$('skill3').textContent=data.skills[2];$('skill4').textContent=data.skills[3];
+  description.textContent=data.description;
+  description.classList.toggle('urdu',isUrdu);
+  $('languageBtn').textContent=data.button;
+  $('aboutTitle').textContent=data.title;
+  $('developerRole').textContent=data.role;
+  $('skill1').textContent=data.skills[0];
+  $('skill2').textContent=data.skills[1];
+  $('skill3').textContent=data.skills[2];
+  $('skill4').textContent=data.skills[3];
   document.documentElement.lang=isUrdu?'ur':'en';
   requestAnimationFrame(()=>description.classList.remove('changing'));
 }
+
 $('languageBtn').addEventListener('click',toggleLanguage);
 
 /* PROFILE ZOOM */
 const profileZoom=$('profileZoom');
-function openProfile(){profileZoom.classList.add('active');profileZoom.setAttribute('aria-hidden','false');}
-function closeProfile(){profileZoom.classList.remove('active');profileZoom.setAttribute('aria-hidden','true');}
+
+function openProfile(){
+  profileZoom.classList.add('active');
+  profileZoom.setAttribute('aria-hidden','false');
+}
+
+function closeProfile(){
+  profileZoom.classList.remove('active');
+  profileZoom.setAttribute('aria-hidden','true');
+}
+
 $('profileButton').addEventListener('click',openProfile);
 $('zoomClose').addEventListener('click',closeProfile);
-profileZoom.addEventListener('click',e=>{if(e.target===profileZoom)closeProfile();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&profileZoom.classList.contains('active'))closeProfile();});
+
+profileZoom.addEventListener('click',e=>{
+  if(e.target===profileZoom)closeProfile();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&profileZoom.classList.contains('active'))closeProfile();
+});
 </script>
 </body>
 </html>
